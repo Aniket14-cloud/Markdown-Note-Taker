@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown Note-Taker</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --border: #dfe3e8;
+      --text: #1f2328;
+      --muted: #57606a;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --code-bg: #f0f2f5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 240px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    #note-title {
+      flex: 1;
+      max-width: 360px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--code-bg);
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 16px 20px;
+    }
+
+    .pane {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 420px;
+    }
+
+    .pane-header {
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    textarea {
+      flex: 1;
+      width: 100%;
+      border: none;
+      resize: none;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text);
+      outline: none;
+    }
+
+    #preview {
+      flex: 1;
+      padding: 16px 20px;
+      overflow-y: auto;
+      line-height: 1.6;
+    }
+
+    #preview h1, #preview h2, #preview h3 {
+      margin-top: 1.2em;
+      margin-bottom: 0.5em;
+    }
+
+    #preview h1:first-child {
+      margin-top: 0;
+    }
+
+    #preview pre {
+      background: var(--code-bg);
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+
+    #preview code {
+      background: var(--code-bg);
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    #preview pre code {
+      background: none;
+      padding: 0;
+    }
+
+    #preview blockquote {
+      margin: 12px 0;
+      padding: 4px 14px;
+      border-left: 4px solid var(--border);
+      color: var(--muted);
+    }
+
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-group">
+      <label for="note-title">Title</label>
+      <input id="note-title" type="text" placeholder="my-meeting-notes" value="quick-note" />
+    </div>
+    <div class="actions">
+      <button id="clear-btn" type="button">Clear</button>
+      <button id="save-btn" class="primary" type="button">Save .md</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pane">
+      <div class="pane-header">Markdown</div>
+      <textarea id="editor" placeholder="Write your note in Markdown...">
+# Daily Note
+
+- **Idea:** Build a small project and push it to GitHub.
+- *Reminder:* Keep commits small and clear.
+
+> "Simplicity is about subtracting the obvious and adding the meaningful."
+
+Use `inline code` or a fenced block:
+
+```js
+console.log("Hello, Markdown!");
